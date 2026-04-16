@@ -1,82 +1,82 @@
-﻿# Deepfake Detection Mini Project
+﻿🧠 Multimodal Deepfake Detection using CNN, FFT and Transformer
+This project presents a deepfake detection pipeline that combines spatial, frequency, and contextual features to identify manipulated videos. The system leverages CNN (ResNet), FFT-based frequency analysis, and Transformer architecture for robust classification of real vs fake content.
 
-This repository demonstrates a deepfake detection pipeline using frame-level image data and frequency-domain features (FFT).
+📌 Overview
+Deepfake content is becoming increasingly realistic and difficult to detect using traditional methods. This project addresses this challenge by integrating multiple feature domains:
 
-## Project Overview
+Spatial Features → Extracted using CNN (ResNet)
+Frequency Features → Captured using Fast Fourier Transform (FFT)
+Contextual Features → Modeled using Transformer
 
-- `src/` contains the core Python modules: dataset loading, preprocessing, FFT extraction, model definition, and training.
-- `data/raw/` stores original video files.
-- `data/processed/` stores extracted frames from videos, organized by label and video folder.
-- `notebooks/training.ipynb` contains the end-to-end workflow for dataset preparation, training, inference, visualization, and evaluation.
-- `outputs/` contains trained model weights and results artifacts.
+This multimodal approach improves robustness and generalization.
 
-## What this project does
+⚙️ Pipeline
+Video → Frame Extraction → Preprocessing → FFT → CNN → Transformer → Classification
 
-1. Extracts frames from face videos.
-2. Computes FFT-based frequency features from each frame.
-3. Trains a ResNet50 + Transformer model on real vs. fake frame sequences.
-4. Performs inference on processed frame folders.
-5. Visualizes selected frames and FFT maps.
-6. Evaluates the model across processed real/fake samples.
+📂 Project Structure
+README.md
+requirements.txt
 
-## Setup
+src/
+├── dataset.py
+├── preprocessing.py
+├── fft.py
+├── model.py
+├── train.py
 
-1. Create a Python environment and install dependencies:
+notebooks/
+└── training.ipynb
 
-```powershell
+📊 Results
+Validation Accuracy: 84.38%
+F1 Score: 0.8485
+
+The model demonstrates strong performance and good generalization despite limited dataset size.
+
+📈 Visual Results
+
+
+Accuracy Graph → ![alt text](image.png)
+Loss Graph → ![alt text](image-1.png)
+Confusion Matrix → ![alt text](image-2.png)
+Grad-CAM → ![alt text](image-3.png)
+
+🛠️ Setup
+Create environment:
+
 python -m venv venv
-venv\Scripts\Activate.ps1
+venv\Scripts\activate
 pip install -r requirements.txt
-```
 
-2. If using a Conda environment:
+OR (Conda):
 
-```powershell
 conda create -n deepfake_env python=3.11 -y
 conda activate deepfake_env
 pip install -r requirements.txt
-```
 
-## Usage
+▶️ Usage
+Data Preparation:
+Run notebook cells to create subset, extract frames, and generate processed dataset
 
-### Data preparation
+Training:
+python src/train.py
 
-Run the notebook cell that creates the subset and extracts frames into `data/processed/`.
+Inference:
+Use notebook to load trained model, predict real/fake, and visualize outputs
 
-### Training
+🧠 Model Architecture
+CNN (ResNet) → Extract spatial features
+FFT Module → Capture frequency artifacts
+Transformer Encoder → Learn contextual relationships across frames
+Classifier → Binary classification (Real vs Fake)
 
-Use `src/train.py` or the notebook training section to train the model and save weights to `outputs/models/`.
+⚠️ Notes
+Dataset and trained model weights are not included due to GitHub size limitations
+The project is designed for academic and experimental purposes
+Performance can be improved with larger datasets and longer training
 
-### Inference
-
-The notebook contains inference code that loads processed frame folders, predicts fake/real labels, and visualizes the selected frames and FFT outputs.
-
-### Evaluation
-
-A notebook cell now evaluates multiple processed folders and reports overall accuracy for both `real` and `fake` samples.
-
-## Notes
-
-- The temporary `data/subset/` folder and Python cache files are removed from the repository.
-- The main focus is on a compact and reproducible deepfake detection pipeline, not on final production deployment.
-- For better results, use more evaluation samples and save FFT preprocessing if inference speed needs improvement.
-
-## Repository Structure
-
-```
-README.md
-requirements.txt
-src/
-  dataset.py
-  preprocessing.py
-  fft.py
-  model.py
-  train.py
-notebooks/
-  training.ipynb
-data/
-  raw/
-  processed/
-outputs/
-  models/
-```
+🚀 Future Improvements
+Add temporal modeling using video-level transformers
+Use larger datasets (FaceForensics++, DFDC)
+Optimize for real-time detection
+Deploy as web application
